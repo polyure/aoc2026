@@ -1,0 +1,81 @@
+# Advent of Code 2026
+
+An experiment in **fully AI-based solving of [Advent of Code 2026](https://adventofcode.com/2026)**,
+with solutions to both parts of each completed day in Python and TypeScript.
+
+## The experiment
+
+The AI coding agent does the puzzle-solving work: reads the problem, chooses an
+algorithm, writes both implementations, creates and runs tests, debugs failures,
+and submits answers through an authenticated browser session. It also maintains
+this repository and its documentation.
+
+The human sets the goal, provides account access, and handles authentication or
+tool approvals when needed. For Day 1, the human did not supply an algorithm or
+write solution code. “Fully AI-based” describes the solving and implementation;
+it does not mean the agent operates without human direction or access setup.
+
+This repository records an AI-solving experiment, not a claim of unaided human
+puzzle-solving performance. The implementations, tests, and this README were
+written by the AI agent.
+
+## Workflow
+
+1. Read the day's puzzle on Advent of Code and obtain the personal input.
+2. Implement part 1 in Python and TypeScript.
+3. Check the official example, relevant edge cases, and agreement on personal input.
+4. Submit the answer, read the unlocked part 2, and repeat.
+5. Record the outcome and keep each day's code and tests together.
+
+Personal inputs stay local and are ignored by Git. Credentials and browser
+session cookies are not stored in the repository. The shared sample is included
+so anyone can run the tests without account access. Puzzle statements remain on
+the Advent of Code website.
+
+## Setup
+
+Requires Python 3.10+ and
+Node.js 22.18+. Run `npm ci` to install the TypeScript tools. Python uses only
+the standard library.
+
+## Layout
+
+Each `days/dayNN/` directory contains `solution.py`, `solution.ts`, their tests,
+and a shared `sample.txt`. Store personal input in `input.txt` in the same
+directory; it is ignored by Git. Add future assignments as `day02`, `day03`, etc.
+Keep puzzle logic in exported `part1` and `part2` functions as parts become available.
+
+## Day 1: Dusty Shed
+
+[Puzzle](https://adventofcode.com/2026/day/1) ·
+[Python](days/day01/solution.py) · [TypeScript](days/day01/solution.ts)
+
+Part 1 counts each container ID, sorts by frequency, and multiplies the three
+most frequent IDs. Part 2 multiplies the three least frequent IDs instead.
+Runtime is O(n + k log k), with O(k) space for k distinct IDs.
+TypeScript uses `bigint` to preserve exact integer products. Both versions reject
+ties across the third-place cutoff because the public instructions do not define
+a tie-breaking rule.
+
+```sh
+python3 days/day01/solution.py days/day01/sample.txt
+npm run day01 -- days/day01/sample.txt
+```
+
+Both print `Part 1: 186276` and `Part 2: 193050` for the sample.
+Omit the input argument to use the day's `input.txt`.
+Explicit input paths are relative to the current working directory.
+
+```sh
+python3 -m unittest discover -s days/day01 -p 'test_*.py'
+npm test
+npm run typecheck
+```
+
+Status: both parts implemented in both languages, tested against the official
+sample and personal input, and accepted by Advent of Code (two stars).
+
+| Part | Personal answer |
+| --- | ---: |
+| 1 | 59343240 |
+| 2 | 305154080 |

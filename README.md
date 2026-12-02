@@ -79,3 +79,39 @@ sample and personal input, and accepted by Advent of Code (two stars).
 | --- | ---: |
 | 1 | 59343240 |
 | 2 | 305154080 |
+
+## Day 2: Fulminating Farmland
+
+[Puzzle](https://adventofcode.com/2026/day/2) ·
+[Python](days/day02/solution.py) · [TypeScript](days/day02/solution.ts)
+
+Part 1 tracks forward movement through a six-color cycle. Repeating the current
+color means moving six waypoints, not staying still. Part 2 follows the required
+greedy rule: use all remaining instructions of the current color, then choose
+the furthest available color. This groups instructions in the order `rvbgyo`,
+skipping absent colors. Both parts take O(n) time. Beyond the trimmed input,
+the algorithms use constant auxiliary space.
+
+```sh
+python3 days/day02/solution.py
+npm run day02
+python3 -m unittest discover -s days/day02 -p 'test_*.py'
+npm test
+npm run typecheck
+```
+
+Both commands default to the local, ignored `days/day02/input.txt`; an explicit
+path can be supplied as for Day 1. Tests cover all published examples, boundary
+cases, invalid colors, and all 1,555 programs of length zero through four against
+independent step-by-step simulations.
+
+Both parts were accepted by Advent of Code (two stars; four total).
+
+| Part | Personal answer |
+| --- | ---: |
+| 1 | 3485 |
+| 2 | 6013 |
+
+The scheduled background runs lacked authenticated browser access and a working
+checkout. Day 2 was completed in the original interactive session instead; the
+schedule was disabled to prevent duplicate runs.

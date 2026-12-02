@@ -8,7 +8,8 @@
   "scripts": {
     "test": "tsx --test days/*/solution.test.ts",
     "typecheck": "tsc --noEmit",
-    "day01": "tsx days/day01/solution.ts"
+    "day01": "tsx days/day01/solution.ts",
+    "day02": "tsx days/day02/solution.ts"
   },
   "devDependencies": {
     "@types/node": "^26.6.11",

@@ -7,7 +7,7 @@ from solution import part1, part2
 
 class Day02Tests(unittest.TestCase):
     def test_examples(self):
-        self.assertEqual(part1(Path(__file__).with_name("sample.txt").read_text()), 16)
+        self.assertEqual(part1(Path(__file__).resolve().parent.parent.joinpath("sample.txt").read_text()), 16)
         for program, expected in [("roygbv", 11), ("vbgyor", 30), ("vvvvvv", 35)]:
             self.assertEqual(part1(program), expected)
         for program, expected in [("rybryb", 32), ("vrvbvg", 33), ("groovyyoyo", 55), ("roygbv" * 3, 103)]:

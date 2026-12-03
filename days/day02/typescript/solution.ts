@@ -36,7 +36,7 @@ export function part2(text: string): number {
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const path = process.argv[2] ?? new URL("input.txt", import.meta.url);
+  const path = process.argv[2] ?? new URL("../input.txt", import.meta.url);
   const text = readFileSync(path, "utf8");
   console.log(`Part 1: ${part1(text)}`);
   console.log(`Part 2: ${part2(text)}`);

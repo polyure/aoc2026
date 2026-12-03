@@ -8,7 +8,7 @@ from solution import part1, part2
 class Day03Tests(unittest.TestCase):
     def test_examples(self):
         for filename, solve, key in [("examples.json", part1, "part1"), ("examples-part2.json", part2, "part2")]:
-            for example in json.loads(Path(__file__).with_name(filename).read_text()):
+            for example in json.loads(Path(__file__).resolve().parent.parent.joinpath(filename).read_text()):
                 self.assertEqual(solve(example["grid"]), example[key])
 
     def test_boundaries(self):

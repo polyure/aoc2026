@@ -4,7 +4,7 @@ import test from "node:test";
 import { part1, part2 } from "./solution.ts";
 
 test("official sample", () => {
-  assert.equal(part1(readFileSync(new URL("sample.txt", import.meta.url), "utf8")), 186276n);
+  assert.equal(part1(readFileSync(new URL("../sample.txt", import.meta.url), "utf8")), 186276n);
 });
 
 test("frequency, not numeric order", () => {
@@ -22,7 +22,7 @@ test("invalid or ambiguous input", () => {
 });
 
 test("part 2 official sample", () => {
-  assert.equal(part2(readFileSync(new URL("sample.txt", import.meta.url), "utf8")), 193050n);
+  assert.equal(part2(readFileSync(new URL("../sample.txt", import.meta.url), "utf8")), 193050n);
 });
 
 test("part 2 frequency, not numeric order", () => {

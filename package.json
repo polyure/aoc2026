@@ -6,11 +6,11 @@
     "node": ">=22.18.0"
   },
   "scripts": {
-    "test": "tsx --test days/*/solution.test.ts",
+    "test": "tsx --test days/*/typescript/solution.test.ts",
     "typecheck": "tsc --noEmit",
-    "day01": "tsx days/day01/solution.ts",
-    "day02": "tsx days/day02/solution.ts",
-    "day03": "tsx days/day03/solution.ts"
+    "day01": "tsx days/day01/typescript/solution.ts",
+    "day02": "tsx days/day02/typescript/solution.ts",
+    "day03": "tsx days/day03/typescript/solution.ts"
   },
   "devDependencies": {
     "@types/node": "^26.6.11",

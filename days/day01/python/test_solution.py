@@ -6,7 +6,7 @@ from solution import part1, part2
 
 class Day01Tests(unittest.TestCase):
     def test_official_sample(self):
-        self.assertEqual(part1(Path(__file__).with_name("sample.txt").read_text()), 186276)
+        self.assertEqual(part1(Path(__file__).resolve().parent.parent.joinpath("sample.txt").read_text()), 186276)
 
     def test_frequency_not_numeric_order(self):
         self.assertEqual(part1("2 2 2 3 3 5 5 999"), 30)
@@ -20,7 +20,7 @@ class Day01Tests(unittest.TestCase):
                 part1(text)
 
     def test_part2_sample(self):
-        self.assertEqual(part2(Path(__file__).with_name("sample.txt").read_text()), 193050)
+        self.assertEqual(part2(Path(__file__).resolve().parent.parent.joinpath("sample.txt").read_text()), 193050)
 
     def test_part2_frequency_not_numeric_order(self):
         self.assertEqual(part2("2 2 2 3 3 5 5 999"), 14985)

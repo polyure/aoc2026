@@ -40,15 +40,30 @@ the standard library.
 
 ## Layout
 
-Each `days/dayNN/` directory contains `solution.py`, `solution.ts`, their tests,
-and a shared `sample.txt`. Store personal input in `input.txt` in the same
-directory; it is ignored by Git. Add future assignments as `day02`, `day03`, etc.
+Each day keeps language-specific code and tests in separate directories, with
+shared data at the day level:
+
+```text
+days/dayNN/
+├── python/
+│   ├── solution.py
+│   └── test_solution.py
+├── typescript/
+│   ├── solution.ts
+│   └── solution.test.ts
+├── sample.txt
+├── examples*.json     # optional shared test fixtures
+└── input.txt          # personal input, ignored by Git
+```
+
+Add future assignments as `day04`, `day05`, etc. Both runners resolve default
+input relative to their source file, so they also work outside the project root.
 Keep puzzle logic in exported `part1` and `part2` functions as parts become available.
 
 ## Day 1: Dusty Shed
 
 [Puzzle](https://adventofcode.com/2026/day/1) ·
-[Python](days/day01/solution.py) · [TypeScript](days/day01/solution.ts)
+[Python](days/day01/python/solution.py) · [TypeScript](days/day01/typescript/solution.ts)
 
 Part 1 counts each container ID, sorts by frequency, and multiplies the three
 most frequent IDs. Part 2 multiplies the three least frequent IDs instead.
@@ -58,7 +73,7 @@ ties across the third-place cutoff because the public instructions do not define
 a tie-breaking rule.
 
 ```sh
-python3 days/day01/solution.py days/day01/sample.txt
+python3 days/day01/python/solution.py days/day01/sample.txt
 npm run day01 -- days/day01/sample.txt
 ```
 
@@ -67,7 +82,7 @@ Omit the input argument to use the day's `input.txt`.
 Explicit input paths are relative to the current working directory.
 
 ```sh
-python3 -m unittest discover -s days/day01 -p 'test_*.py'
+python3 -m unittest discover -s days/day01/python -p 'test_*.py'
 npm test
 npm run typecheck
 ```
@@ -83,7 +98,7 @@ sample and personal input, and accepted by Advent of Code (two stars).
 ## Day 2: Fulminating Farmland
 
 [Puzzle](https://adventofcode.com/2026/day/2) ·
-[Python](days/day02/solution.py) · [TypeScript](days/day02/solution.ts)
+[Python](days/day02/python/solution.py) · [TypeScript](days/day02/typescript/solution.ts)
 
 Part 1 tracks forward movement through a six-color cycle. Repeating the current
 color means moving six waypoints, not staying still. Part 2 follows the required
@@ -93,9 +108,9 @@ skipping absent colors. Both parts take O(n) time. Beyond the trimmed input,
 the algorithms use constant auxiliary space.
 
 ```sh
-python3 days/day02/solution.py
+python3 days/day02/python/solution.py
 npm run day02
-python3 -m unittest discover -s days/day02 -p 'test_*.py'
+python3 -m unittest discover -s days/day02/python -p 'test_*.py'
 npm test
 npm run typecheck
 ```
@@ -119,7 +134,7 @@ schedule was disabled to prevent duplicate runs.
 ## Day 3: Foggy Forest
 
 [Puzzle](https://adventofcode.com/2026/day/3) ·
-[Python](days/day03/solution.py) · [TypeScript](days/day03/solution.ts)
+[Python](days/day03/python/solution.py) · [TypeScript](days/day03/typescript/solution.ts)
 
 Part 1 checks the four corners for every grid-aligned square size and position.
 Part 2 considers pairs of trees forming a downward-right edge from the topmost
@@ -132,9 +147,9 @@ part 2 takes O(HW + T²) expected time. Both store the parsed grid; part 2 also
 uses O(T) space for tree coordinates.
 
 ```sh
-python3 days/day03/solution.py
+python3 days/day03/python/solution.py
 npm run day03
-python3 -m unittest discover -s days/day03 -p 'test_*.py'
+python3 -m unittest discover -s days/day03/python -p 'test_*.py'
 npm test
 npm run typecheck
 ```

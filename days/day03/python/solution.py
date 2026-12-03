@@ -35,7 +35,7 @@ def part2(text: str) -> int:
 
 
 if __name__ == "__main__":
-    path = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).with_name("input.txt")
+    path = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).resolve().parent.parent.joinpath("input.txt")
     text = path.read_text()
     print(f"Part 1: {part1(text)}")
     print(f"Part 2: {part2(text)}")

@@ -4,8 +4,8 @@ import test from "node:test";
 import { part1, part2 } from "./solution.ts";
 
 test("all official examples", () => {
-  for (const e of JSON.parse(readFileSync(new URL("examples.json", import.meta.url), "utf8"))) assert.equal(part1(e.grid), e.part1);
-  for (const e of JSON.parse(readFileSync(new URL("examples-part2.json", import.meta.url), "utf8"))) assert.equal(part2(e.grid), e.part2);
+  for (const e of JSON.parse(readFileSync(new URL("../examples.json", import.meta.url), "utf8"))) assert.equal(part1(e.grid), e.part1);
+  for (const e of JSON.parse(readFileSync(new URL("../examples-part2.json", import.meta.url), "utf8"))) assert.equal(part2(e.grid), e.part2);
 });
 
 test("boundaries and malformed grids", () => {

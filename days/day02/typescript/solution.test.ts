@@ -4,7 +4,7 @@ import test from "node:test";
 import { part1, part2 } from "./solution.ts";
 
 test("official examples", () => {
-  assert.equal(part1(readFileSync(new URL("sample.txt", import.meta.url), "utf8")), 16);
+  assert.equal(part1(readFileSync(new URL("../sample.txt", import.meta.url), "utf8")), 16);
   for (const [program, expected] of [["roygbv", 11], ["vbgyor", 30], ["vvvvvv", 35]] as const) {
     assert.equal(part1(program), expected);
   }

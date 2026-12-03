@@ -115,3 +115,38 @@ Both parts were accepted by Advent of Code (two stars; four total).
 The scheduled background runs lacked authenticated browser access and a working
 checkout. Day 2 was completed in the original interactive session instead; the
 schedule was disabled to prevent duplicate runs.
+
+## Day 3: Foggy Forest
+
+[Puzzle](https://adventofcode.com/2026/day/3) ·
+[Python](days/day03/solution.py) · [TypeScript](days/day03/solution.ts)
+
+Part 1 checks the four corners for every grid-aligned square size and position.
+Part 2 considers pairs of trees forming a downward-right edge from the topmost
+corner, rotates the edge by 90 degrees, and checks the other two corners in a
+set. Restricting the edge direction counts each square exactly once, including
+grid-aligned squares. Trees inside or along the edges do not affect the count.
+
+For a grid of height H, width W, and T trees, part 1 takes O(HW min(H,W)) time;
+part 2 takes O(HW + T²) expected time. Both store the parsed grid; part 2 also
+uses O(T) space for tree coordinates.
+
+```sh
+python3 days/day03/solution.py
+npm run day03
+python3 -m unittest discover -s days/day03 -p 'test_*.py'
+npm test
+npm run typecheck
+```
+
+Both runners use the local, ignored `days/day03/input.txt` by default. Tests
+cover all 18 published examples, rectangular and empty-of-trees grids, invalid
+input, and all 512 possible 3×3 grids against an independent oracle that checks
+the six pairwise distances of every four-tree combination.
+
+Both parts were accepted by Advent of Code (two stars; six total).
+
+| Part | Personal answer |
+| --- | ---: |
+| 1 | 309 |
+| 2 | 1321 |

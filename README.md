@@ -165,3 +165,34 @@ Both parts were accepted by Advent of Code (two stars; six total).
 | --- | ---: |
 | 1 | 309 |
 | 2 | 1321 |
+
+## Day 4: Perilous Pier
+
+[Puzzle](https://adventofcode.com/2026/day/4) ·
+[Python](days/day04/python/solution.py) · [TypeScript](days/day04/typescript/solution.ts)
+
+For each possible instruction length, the solver groups readable colors by
+their position modulo that length. A length works exactly when no group has
+conflicting colors; unknown positions impose no constraint. Testing lengths
+in increasing order finds the minimum, even when it does not divide the
+barcode length. Part 1 sums independent barcodes; part 2 removes whitespace
+and solves the combined barcode. Worst-case time is O(n²) per barcode, with
+O(n) auxiliary space.
+
+```sh
+python3 days/day04/python/solution.py
+npm run day04
+python3 -m unittest discover -s days/day04/python
+npm test
+npm run typecheck
+```
+
+Tests cover both official examples, unknown-color conflicts, line endings,
+invalid colors, and all 363 barcodes of length one through five over `rg?`
+against a brute-force printer-pattern oracle. Both implementations agree on
+the personal input, and both answers were accepted (two stars; eight total).
+
+| Part | Personal answer |
+| --- | ---: |
+| 1 | 7936 |
+| 2 | 1532 |

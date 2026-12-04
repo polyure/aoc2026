@@ -10,7 +10,8 @@
     "typecheck": "tsc --noEmit",
     "day01": "tsx days/day01/typescript/solution.ts",
     "day02": "tsx days/day02/typescript/solution.ts",
-    "day03": "tsx days/day03/typescript/solution.ts"
+    "day03": "tsx days/day03/typescript/solution.ts",
+    "day04": "tsx days/day04/typescript/solution.ts"
   },
   "devDependencies": {
     "@types/node": "^26.6.11",

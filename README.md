@@ -40,6 +40,12 @@ the standard library.
 
 ## Layout
 
+For unattended runs and one-time authentication setup, see
+[Automation setup](AUTOMATION.md). The daily task is scheduled for 09:30 Helsinki
+time and uses a command-line AoC client instead of relying on browser sharing.
+Live unattended access still requires the local login and execution permissions
+described there.
+
 Each day keeps language-specific code and tests in separate directories, with
 shared data at the day level:
 
@@ -196,3 +202,32 @@ the personal input, and both answers were accepted (two stars; eight total).
 | --- | ---: |
 | 1 | 7936 |
 | 2 | 1532 |
+
+## Day 5: Rhythmic Factory
+
+[Puzzle](https://adventofcode.com/2026/day/5) ·
+[Python](days/day05/python/solution.py) · [TypeScript](days/day05/typescript/solution.ts)
+
+Both parts search a graph whose vertices are displayed numbers and whose edges
+are button presses. Part 1 explores three breadth-first layers and sums distinct
+values. Part 2 explores until no new value is found, rejecting transitions above
+9999 because those presses leave the display unchanged. Each state is expanded
+once; part 2 uses at most 10,000 states and O(10,000 × B) button applications for
+B buttons. Python integers and TypeScript `bigint` keep calculations exact.
+
+```sh
+python3 days/day05/python/solution.py
+npm run day05
+python3 -m unittest discover -s days/day05/python
+npm test
+npm run typecheck
+```
+
+Tests cover both official examples, every button type, exact large integers,
+four-digit overflow, cycles, malformed buttons, and agreement with exhaustive
+short button sequences. Both answers were accepted (two stars; ten total).
+
+| Part | Personal answer |
+| --- | ---: |
+| 1 | 14502 |
+| 2 | 41934935 |

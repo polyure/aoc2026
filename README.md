@@ -40,11 +40,9 @@ the standard library.
 
 ## Layout
 
-For unattended runs and one-time authentication setup, see
-[Automation setup](AUTOMATION.md). The daily task is scheduled for 09:30 Helsinki
-time and uses a command-line AoC client instead of relying on browser sharing.
-Live unattended access still requires the local login and execution permissions
-described there.
+The daily task is scheduled for 09:30 Helsinki time and uses the authenticated
+shared browser. It asks for browser access when needed; cookie-based unattended
+access is no longer part of the workflow.
 
 Each day keeps language-specific code and tests in separate directories, with
 shared data at the day level:
@@ -62,7 +60,7 @@ days/dayNN/
 └── input.txt          # personal input, ignored by Git
 ```
 
-Add future assignments as `day04`, `day05`, etc. Both runners resolve default
+Add future assignments as `day07`, `day08`, etc. Both runners resolve default
 input relative to their source file, so they also work outside the project root.
 Keep puzzle logic in exported `part1` and `part2` functions as parts become available.
 
@@ -231,3 +229,33 @@ short button sequences. Both answers were accepted (two stars; ten total).
 | --- | ---: |
 | 1 | 14502 |
 | 2 | 41934935 |
+
+## Day 6: Obscured Airfield
+
+[Puzzle](https://adventofcode.com/2026/day/6) ·
+[Python](days/day06/python/solution.py) · [TypeScript](days/day06/typescript/solution.ts)
+
+The connections form an undirected square grid. Part 1 finds its four degree-two
+corners and uses breadth-first distances to identify the unique center. Part 2
+recovers grid coordinates from distances to two adjacent corners, then tests all
+eight rotations/reflections and a translation against the three supplied anchor
+lights. Both parts take O(V + E) time and space.
+
+```sh
+python3 days/day06/python/solution.py
+npm run day06
+python3 -m unittest discover -s days/day06/python
+npm test
+npm run typecheck
+```
+
+Part 2 defaults to the personal puzzle's anchor coordinates and target 2026.
+The exported function accepts custom anchors and a target for the official
+sample. Tests cover both examples, duplicate/reversed edges, inconsistent
+anchors, and every target in generated 3×3, 5×5, and 9×9 grids under all eight
+orientations with translation. Both answers were accepted (twelve stars total).
+
+| Part | Personal answer |
+| --- | ---: |
+| 1 | 827 |
+| 2 | 43,36 |

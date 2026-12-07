@@ -60,7 +60,7 @@ days/dayNN/
 └── input.txt          # personal input, ignored by Git
 ```
 
-Add future assignments as `day07`, `day08`, etc. Both runners resolve default
+Add future assignments as `day08`, `day09`, etc. Both runners resolve default
 input relative to their source file, so they also work outside the project root.
 Keep puzzle logic in exported `part1` and `part2` functions as parts become available.
 
@@ -259,3 +259,36 @@ orientations with translation. Both answers were accepted (twelve stars total).
 | --- | ---: |
 | 1 | 827 |
 | 2 | 43,36 |
+
+## Day 7: Lava Flows
+
+[Puzzle](https://adventofcode.com/2026/day/7) ·
+[Python](days/day07/python/solution.py) · [TypeScript](days/day07/typescript/solution.ts)
+
+Each instruction becomes a linear equation for a pair of coordinates. The
+solver first propagates equations with one unknown in either direction, then
+uses sparse Gaussian elimination to resolve cycles. Symbolic free variables
+allow it to distinguish a uniquely determined target from an ambiguous one.
+Repeated definitions remain separate constraints. Python uses `Fraction` and
+TypeScript uses normalized `bigint` fractions to avoid rounding errors.
+Part 1 locates SHOVEL; part 2 locates X. Worst-case elimination takes O(N³)
+arithmetic operations and O(N²) storage for N locations (with O(MN) initial
+propagation for M instructions); sparse equations generally require less.
+
+```sh
+python3 days/day07/python/solution.py
+npm run day07
+python3 -m unittest discover -s days/day07/python
+npm test
+npm run typecheck
+```
+
+Tests cover the official part 1 example, reverse deductions, cyclic systems,
+fractions, large integers, repeated variables, ambiguity, contradictions, and
+147 generated cycles with known coordinates. Both implementations agree on the
+personal input, and both answers were accepted (fourteen stars total).
+
+| Part | Personal answer |
+| --- | ---: |
+| 1 | 10976,14391 |
+| 2 | 14912,13324 |

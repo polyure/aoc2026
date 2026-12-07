@@ -1,0 +1,56 @@
+[
+  {
+    "name": "cycle requiring elimination",
+    "text": "A is between B and C\nB is between A and D\nC is at 0,0\nD is at 6,12\nX is +0,-0 from A",
+    "target": "X",
+    "expected": "2,4"
+  },
+  {
+    "name": "reverse midpoint",
+    "text": "M is at 2,3\nA is at -1,2\nM is between A and X",
+    "target": "X",
+    "expected": "5,4"
+  },
+  {
+    "name": "reverse offset",
+    "text": "A is at 7,-8\nA is +2,-3 from X",
+    "target": "X",
+    "expected": "5,-5"
+  },
+  {
+    "name": "fractional midpoint",
+    "text": "A is at 0,-1\nB is at 1,0\nX is between A and B",
+    "target": "X",
+    "expected": "0.5,-0.5"
+  },
+  {
+    "name": "duplicate variable",
+    "text": "A is at 8,9\nX is between A and A",
+    "target": "X",
+    "expected": "8,9"
+  },
+  {
+    "name": "large exact integer",
+    "text": "X is at 9007199254740993,-9007199254740995",
+    "target": "X",
+    "expected": "9007199254740993,-9007199254740995"
+  },
+  {
+    "name": "unrelated undetermined cycle",
+    "text": "A is +1,+0 from B\nB is -1,+0 from A\nX is at 3,4",
+    "target": "X",
+    "expected": "3,4"
+  },
+  {
+    "name": "undetermined target",
+    "text": "X is +1,+0 from A",
+    "target": "X",
+    "error": true
+  },
+  {
+    "name": "contradiction",
+    "text": "X is at 1,2\nX is at 2,2",
+    "target": "X",
+    "error": true
+  }
+]

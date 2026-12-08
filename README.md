@@ -60,7 +60,7 @@ days/dayNN/
 └── input.txt          # personal input, ignored by Git
 ```
 
-Add future assignments as `day08`, `day09`, etc. Both runners resolve default
+Add future assignments as `day09`, `day10`, etc. Both runners resolve default
 input relative to their source file, so they also work outside the project root.
 Keep puzzle logic in exported `part1` and `part2` functions as parts become available.
 
@@ -292,3 +292,36 @@ personal input, and both answers were accepted (fourteen stars total).
 | --- | ---: |
 | 1 | 10976,14391 |
 | 2 | 14912,13324 |
+
+## Day 8: Word Pass
+
+[Puzzle](https://adventofcode.com/2026/day/8) ·
+[Python](days/day08/python/solution.py) · [TypeScript](days/day08/typescript/solution.ts)
+
+The length after step n is the seed length plus n(n+1)/2. For each requested
+character, find the step that appended it and map its offset backward through
+that step's reversal. Repeat until the position lies in the seed. Python finds
+the step with an exact integer square root; TypeScript uses `bigint` binary
+search. Part 2 adds 100 trillion to the starting position. Neither solver builds
+the expanded string. Each backward mapping reduces large indices to roughly
+their square root, requiring O(log log P) mappings per character at position P;
+TypeScript uses O(log P) total search iterations per character. These bounds
+exclude variable-size integer arithmetic costs. Output storage is O(L) for a
+password of length L.
+
+```sh
+python3 days/day08/python/solution.py
+npm run day08
+python3 -m unittest discover -s days/day08/python
+npm test
+npm run typecheck
+```
+
+Tests cover both official examples, every character of 100 literal expansion
+steps for four seeds, substring boundaries, invalid parameters, and exact
+boundaries at step 10³⁰. Both answers were accepted (sixteen stars total).
+
+| Part | Personal answer |
+| --- | --- |
+| 1 | cjnrskcjnpwnrwcj |
+| 2 | npwsknjnpwskcjrn |

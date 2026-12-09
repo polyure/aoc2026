@@ -1,4 +1,7 @@
-"""Authenticated AoC access for scheduled agents; never prints the session cookie."""
+"""Historical cookie-client experiment, abandoned for daily solving.
+
+See AUTOMATION.md. Retained for inspection and mocked tests, not current setup.
+"""
 import argparse
 from datetime import datetime
 import getpass

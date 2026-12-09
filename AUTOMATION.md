@@ -1,76 +1,38 @@
-# Unattended daily solving
+# Scheduling and human access
 
-The saved task runs daily at 09:30 Europe/Helsinki in this checkout. Local
-execution requires the computer to be awake, the agent host/app running, and
-network access. A schedule is not a guarantee of completion: expired credentials,
-service outages, policy restrictions, or an unsolved puzzle can still block it.
+The intended daily schedule is 09:30 Europe/Helsinki. Scheduling starts an attempt;
+it does not guarantee completion. The working flow uses an authenticated browser
+shared by the human. If access or required tools are missing, the agent reports
+the blocker and asks for help. Local scheduled execution also depends on the
+computer and agent host being available. This document describes the workflow,
+not a live assertion that a particular scheduler is healthy.
 
-## One-time AoC login
+## Current workflow
 
-The interactive browser login is not inherited by scheduled agents. Instead,
-use the repository's [AoC client](scripts/aoc.py):
+1. Check actual completion status before submitting anything.
+2. Read the released puzzle and obtain personal input through the shared browser.
+3. Implement and test Python and TypeScript solutions.
+4. Compare outputs and submit verified answers through the browser; inspect the
+   response before continuing. Do not blindly retry an uncertain submission.
+5. Update documentation, commit, fetch, and push with the required tool approvals.
 
-```sh
-python3 scripts/aoc.py login
-```
+The human handles login, browser sharing, and approvals. Do not extract session
+cookies or attempt to inherit browser credentials into background processes.
+Keep personal inputs ignored and the repository private until explicitly changed.
 
-In a browser signed into Advent of Code as `polyure`, open Developer Tools,
-then Application/Storage → Cookies → `https://adventofcode.com`. Copy the value
-of the `session` cookie into the terminal's hidden prompt. Do not paste it into
-chat, a command argument, or a tracked file. The client verifies the account and
-saves the cookie with mode 600 under `.local/`, which Git ignores. An `AOC_SESSION`
-environment variable is also supported, but must be available to the scheduled
-process. Re-run login if the cookie expires.
+## Abandoned cookie-client experiment
 
-```sh
-python3 scripts/aoc.py status 5
-python3 scripts/aoc.py puzzle 5
-python3 scripts/aoc.py input 5
-```
+[The client](scripts/aoc.py) and [its mocked tests](scripts/test_aoc.py) are retained
+as historical code. They are **not the current workflow**, and there is no setup
+step asking users to copy cookies. Do not use the client for new daily runs.
+Its numeric-answer submission parser also does not support later puzzles' coordinate
+or text answers. Keeping the tests passing does not certify it for production use.
 
-`status` reports accepted parts. `puzzle` prints the actual unlocked statements.
-`input` caches personal input in the day's ignored `input.txt`.
+Background runs lacked browser access; a command-line client was attempted to
+remove that dependency. Unattended network and approval behavior was not verified.
+The user then explicitly abandoned cookie-based access while retaining the daily
+schedule. No credential contents are included in these records. Existing ignored
+local credential files have not been inspected or removed by this documentation change.
 
-## Daily run
-
-1. Check the date and actual completion status, including missed earlier days.
-2. Read the released puzzle with the client and fetch its input.
-3. Implement Python and TypeScript solutions and tests in the existing layout.
-4. Run tests and type-checking, then submit with `python3 scripts/aoc.py submit DAY PART`.
-5. Read the newly unlocked part 2 and repeat. Update the README, commit, and push.
-
-The submit command runs the day's tests in both languages and type-checking,
-executes both solvers, and requires identical numeric answers before posting.
-It skips already accepted parts, serializes submissions, and records each attempt
-before sending it so uncertain network delivery cannot silently cause a duplicate.
-If an answer is rejected or delivery is uncertain, inspect `.local/submissions.json`
-and the server's status; do not delete the ledger and blindly retry. Respect any
-server cooldown. The command never auto-retries a POST.
-
-GitHub access uses the host's existing `gh` login for `polyure`. A sandboxed
-session may not see the host keyring or network even though the login is valid;
-check access in the actual scheduled execution environment. Never copy GitHub
-tokens into the repository. Keep `polyure/aoc2026` private.
-
-## Permission and readiness checks
-
-Scheduled agents must have permission to execute the AoC client with network
-access, run local tests, and commit/fetch/push this repository. Use the host's
-automation approval settings or narrowly scoped persistent command approvals;
-do not disable organization policy or assume a login error means the host is
-logged out. A change to the saved prompt alone cannot grant missing permissions.
-
-Before relying on the schedule, verify all of these from its execution context:
-
-```sh
-python3 scripts/aoc.py status 5
-gh api user --jq .login
-gh repo view polyure/aoc2026 --json isPrivate
-git ls-remote origin HEAD
-python3 -m unittest discover -s scripts -p 'test_*.py'
-```
-
-The status must show two accepted parts, GitHub must report `polyure` and a private
-repository, and the remote must be reachable. Failed prerequisites should produce
-a precise blocker report rather than a false success. Future runs should retry
-unfinished work. Once all 12 days are accepted and pushed, runs should do no work.
+See the [automation case study](docs/case-studies/automation.md) for what this
+experiment demonstrates and what it does not.

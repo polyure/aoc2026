@@ -1,0 +1,23 @@
+[
+  {
+    "input": "...#..\n......\nF...F.\nL..7..\n......\n...#..\n",
+    "partial": "F-7#F7\nL.....\nF..JF.\nL..7..\nF.....\nL-J#LJ\n",
+    "full": "F-7#F7\nL7|FJ|\nFJLJFJ\nL7F7L7\nFJ|L7|\nL-J#LJ\n",
+    "part1": 290521,
+    "part2": 662985
+  },
+  {
+    "input": "F-7\n|#|\nL-J\n",
+    "partial": "F-7\n|#|\nL-J\n",
+    "full": "F-7\n|#|\nL-J\n",
+    "part1": 50104,
+    "part2": 50104
+  },
+  {
+    "input": "..........\n.|.F..|...\n..|....-..\n...L.F-..J\nL...#...-.\n.....-...|\n..7#L..|..\n|.........\n..||..-.-.\n..........\n",
+    "partial": "F7F-.....7\n|||F..|L..\n..||FJL-..\n...LJF-..J\nL..7#L..-7\nF..JF-.F7|\n|F7#L..|||\n|||F...JLJ\n||||..---7\nLJLJL----J\n",
+    "full": "F7F-7F7F-7\n|||FJ||L7|\n||||FJL-J|\n|LJLJF---J\nL--7#L---7\nF--JF-7F7|\n|F7#L7||||\n|||F7|LJLJ\n|||||L---7\nLJLJL----J\n",
+    "part1": 1853455,
+    "part2": 2663193
+  }
+]

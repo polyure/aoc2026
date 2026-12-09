@@ -15,7 +15,8 @@
     "day05": "tsx days/day05/typescript/solution.ts",
     "day06": "tsx days/day06/typescript/solution.ts",
     "day07": "tsx days/day07/typescript/solution.ts",
-    "day08": "tsx days/day08/typescript/solution.ts"
+    "day08": "tsx days/day08/typescript/solution.ts",
+    "day09": "tsx days/day09/typescript/solution.ts"
   },
   "devDependencies": {
     "@types/node": "^26.6.11",

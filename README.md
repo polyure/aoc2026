@@ -60,7 +60,7 @@ days/dayNN/
 └── input.txt          # personal input, ignored by Git
 ```
 
-Add future assignments as `day09`, `day10`, etc. Both runners resolve default
+Add future assignments as `day10`, `day11`, etc. Both runners resolve default
 input relative to their source file, so they also work outside the project root.
 Keep puzzle logic in exported `part1` and `part2` functions as parts become available.
 
@@ -325,3 +325,40 @@ boundaries at step 10³⁰. Both answers were accepted (sixteen stars total).
 | --- | --- |
 | 1 | cjnrskcjnpwnrwcj |
 | 2 | npwsknjnpwskcjrn |
+
+## Day 9: Peaceful Parlor
+
+[Puzzle](https://adventofcode.com/2026/day/9) ·
+[Python](days/day09/python/solution.py) · [TypeScript](days/day09/typescript/solution.ts)
+
+Each damaged tile starts with six possible trace shapes. A work queue removes
+shapes whose connections cannot agree with neighboring tiles or board edges.
+Part 1 counts only uniquely determined tiles. Part 2 also joins forced edges
+into components and forbids optional edges that would close a loop before it
+contains every trace. Alternating these deductions completely resolves the
+personal board without guessing. The solver reports an error if deductions
+stall with unresolved tiles, rather than choosing an arbitrary repair.
+
+Local propagation uses O(N) time and space for N tiles because each tile has
+only six possible shapes and four neighbors. Part 2 rebuilds components between
+propagation rounds; its runtime depends on the number of rounds. Print costs
+use the position factor 1 + row + 1000 × column, with zero-based coordinates.
+
+```sh
+python3 days/day09/python/solution.py
+npm run day09
+python3 -m unittest discover -s days/day09/python
+npm test
+npm run typecheck
+```
+
+Tests verify all official totals and repaired layouts, 64 damaged rectangular
+loops, invalid boards, obstructions, and rejection of disconnected closed loops.
+An independent traversal also confirmed that every trace on the repaired personal
+board belongs to one loop with reciprocal connections. Both answers were
+accepted (eighteen stars total).
+
+| Part | Personal answer |
+| --- | ---: |
+| 1 | 7906983895 |
+| 2 | 8636768232 |

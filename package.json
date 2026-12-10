@@ -17,7 +17,8 @@
     "day07": "tsx days/day07/typescript/solution.ts",
     "day08": "tsx days/day08/typescript/solution.ts",
     "day09": "tsx days/day09/typescript/solution.ts",
-    "verify": "python3 scripts/verify.py"
+    "verify": "python3 scripts/verify.py",
+    "day10": "tsx days/day10/typescript/solution.ts"
   },
   "devDependencies": {
     "@types/node": "^26.6.11",

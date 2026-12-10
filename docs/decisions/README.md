@@ -1,6 +1,6 @@
 # Decision logs and results
 
-Retrospective records through December 9, 2026. Days 1–5 rely on the retained
+Records through December 10, 2026. Days 1–5 rely on the retained
 conversation summary and repository; Days 6–9 also have detailed exchanges.
 “Not recorded” is not evidence that no issue occurred.
 
@@ -15,5 +15,6 @@ conversation summary and repository; Days 6–9 also have detailed exchanges.
 | [7: Lava Flows](day07.md) | Both parts accepted |
 | [8: Word Pass](day08.md) | Both parts accepted |
 | [9: Peaceful Parlor](day09.md) | Both parts accepted |
+| [10: Icy Expanse](day10.md) | Both parts accepted |
 
 Use the [template](TEMPLATE.md) for future records.

@@ -298,3 +298,40 @@ accepted (eighteen stars total).
 | --- | ---: |
 | 1 | 7906983895 |
 | 2 | 8636768232 |
+
+## Day 10: Icy Expanse
+
+[Puzzle](https://adventofcode.com/2026/day/10) ·
+[Python](../days/day10/python/solution.py) · [TypeScript](../days/day10/typescript/solution.ts)
+
+Part 1 searches each disconnected component independently, counting one robot
+move per instruction. States contain the occupied positions, so collisions are
+excluded even in shared components. With one robot per area this is ordinary BFS.
+
+Part 2 precomputes directional transitions, including staying still against a
+wall and leaving shelters when instructed. Reverse BFS computes exact distances
+for every pair of robots. A* uses the maximum pair distance as an admissible lower
+bound for the full group: any solution must also solve each pair. With two robots,
+the pair table directly gives the answer. Broadcast search requires isolated robot
+areas with exactly one shelter each, and explicitly rejects other layouts.
+
+For area sizes n_i, pair tables use O(sum over i<j of n_i n_j) space and time.
+The full search can still explore a product-sized state space in the worst case;
+the heuristic improves practical search, not its worst-case guarantee.
+TypeScript uses bigint for the product of regional instruction counts.
+
+```sh
+python3 days/day10/python/solution.py
+npm run day10
+npm run verify
+```
+
+Tests cover all regional example totals in both modes, collisions in a shared
+corridor, unreachable shelters, line endings, malformed input, and comparison
+against exhaustive search on 216 small broadcast configurations. Both answers
+were accepted (twenty stars total).
+
+| Part | Personal answer |
+| --- | ---: |
+| 1 | 53528903680 |
+| 2 | 1182799800 |

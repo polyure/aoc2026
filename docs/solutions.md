@@ -335,3 +335,37 @@ were accepted (twenty stars total).
 | --- | ---: |
 | 1 | 53528903680 |
 | 2 | 1182799800 |
+
+## Day 11: Sprawling Warehouse
+
+[Puzzle](https://adventofcode.com/2026/day/11) ·
+[Python](../days/day11/python/solution.py) · [TypeScript](../days/day11/typescript/solution.ts)
+
+Part 1 interprets additions and reflections, evaluating each optional condition
+before changing the accumulator. Part 2 reverses the program from output 2026.
+Possible inputs are disjoint inclusive integer intervals. For each instruction,
+invert its affine operation and intersect with the condition's true domain;
+retain unchanged outputs in the false domain. Merge the resulting intervals
+before processing the preceding instruction, then sum their integer lengths.
+This accounts for arbitrarily large positive and negative inputs without a
+bounded search. TypeScript uses bigint throughout.
+
+Part 1 takes O(N) operations. If K_i intervals enter reverse step i, part 2 takes
+O(sum K_i log(K_i + 1)) operations and O(max K_i) auxiliary space, excluding the
+stored program and integer bit costs. K_i can grow exponentially.
+
+```sh
+python3 days/day11/python/solution.py
+npm run day11
+npm run verify
+```
+
+Tests verify the example output and exact set of 40 initial values, compare
+1512 small program/target cases against forward enumeration, and cover strict
+boundaries, duplicate branches, malformed instructions, and large negative
+values. Both answers were accepted (twenty-two stars total).
+
+| Part | Personal answer |
+| --- | ---: |
+| 1 | 5227723 |
+| 2 | 165854596323440 |

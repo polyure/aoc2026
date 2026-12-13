@@ -369,3 +369,40 @@ values. Both answers were accepted (twenty-two stars total).
 | --- | ---: |
 | 1 | 5227723 |
 | 2 | 165854596323440 |
+
+## Day 12: Unfathomable Workshop
+
+[Puzzle](https://adventofcode.com/2026/day/12) ·
+[Python](../days/day12/python/solution.py) · [TypeScript](../days/day12/typescript/solution.ts)
+
+Compute mundane-room distances with BFS, then combine four-door summaries into
+weighted graphs for each recursive template. Adjacent rooms cost one additional
+step to cross. Four Dijkstra searches summarize the next level. Perform nine
+compositions: the initial recursive deployment plus eight further expansions.
+
+Each level checks that every noncentral exterior doorway has no connection to
+another exterior doorway. These components are dead ends, so they cannot shorten
+any route through a containing room. Inputs violating this invariant are rejected
+rather than silently approximated. Mundane doors must be centered and all room
+diagrams must have the same odd side length.
+
+For R room types, template side n, and L composition levels, the algorithm takes
+O(L R n² log n) time and O(R n²) space including parsed templates, excluding
+arbitrary-precision integer bit costs. It never builds the full expanded maze.
+
+```sh
+python3 days/day12/python/solution.py
+npm run day12
+npm run verify
+```
+
+Tests include official results, an independent fully expanded multi-source BFS
+at depths 0–2, rejection of unsafe compression, disconnected rooms, exact large
+integer distances, and cost-one edges between adjacent rooms.
+
+| Part | Result |
+| --- | --- |
+| 1 | `951767742853854` — accepted |
+| 2 | Final star collected with “Deliver The Supplies”; no additional coding puzzle |
+
+Completed December 13, 2026: all twelve days and twenty-four stars.

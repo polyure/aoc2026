@@ -1,8 +1,9 @@
 # Advent of Code 2026: working with an AI coding agent
 
-An ongoing experiment in directing an agent to solve Advent of Code in **Python
+An experiment in directing an agent to solve Advent of Code in **Python
 and TypeScript**, validate its work, submit answers, and maintain a repository.
-As of December 11: **11 days completed, 22 accepted stars**.
+Completed December 13: **all 12 days finished, 24 stars**. Day 12’s second
+star is the event-completion action, with no additional coding puzzle.
 
 The human sets the goal and constraints, provides authenticated browser access,
 and handles tool approvals. The agent reads puzzles, selects algorithms, writes
@@ -12,7 +13,7 @@ performance or a demonstration of fully unattended operation.
 
 ## Start with the evidence
 
-- [Decision logs and results](docs/decisions/README.md): all eleven days, with links to code and tests.
+- [Decision logs and results](docs/decisions/README.md): all twelve days, with links to code and tests.
 - [Day 7: changing the algorithm](docs/case-studies/day07.md): a cyclic dependency forces exact linear elimination.
 - [Day 9: correcting a test assumption](docs/case-studies/day09.md): distinguishing local deductions from a global loop constraint.
 - [Automation: recognizing an access boundary](docs/case-studies/automation.md): an abandoned approach and the user's correction.

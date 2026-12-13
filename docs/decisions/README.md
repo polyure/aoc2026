@@ -1,6 +1,6 @@
 # Decision logs and results
 
-Records through December 11, 2026. Days 1–5 rely on the retained
+Records through December 13, 2026. Days 1–5 rely on the retained
 conversation summary and repository; Days 6–9 also have detailed exchanges.
 “Not recorded” is not evidence that no issue occurred.
 
@@ -17,5 +17,6 @@ conversation summary and repository; Days 6–9 also have detailed exchanges.
 | [9: Peaceful Parlor](day09.md) | Both parts accepted |
 | [10: Icy Expanse](day10.md) | Both parts accepted |
 | [11: Sprawling Warehouse](day11.md) | Both parts accepted |
+| [12: Unfathomable Workshop](day12.md) | Answer accepted and final star collected; event complete |
 
 Use the [template](TEMPLATE.md) for future records.

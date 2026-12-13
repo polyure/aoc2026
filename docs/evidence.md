@@ -1,12 +1,12 @@
 # Evidence and metrics
 
-Snapshot: December 11, 2026. This is a retrospective, agent-authored account of a
+Snapshot: December 13, 2026. This is a retrospective, agent-authored account of a
 supervised solving experiment, not a controlled benchmark.
 
 | Measure | Recorded value | Evidence and limits |
 | --- | --- | --- |
-| Completed days | 11 | Browser acceptance responses, recorded in per-day logs |
-| Accepted parts / stars | 22 | Two per completed day; not a claim about leaderboard rank |
+| Completed days | 12 | Browser acceptance responses, recorded in per-day logs |
+| Stars | 24 | 23 computational answers plus Day 12’s completion action; all puzzles finished |
 | Implementation languages | Python and TypeScript | Tracked code for every completed day |
 | Reproducible checks | `npm run verify` | Public fixtures, generated cases, mocked helper tests, typechecking |
 | Example algorithm revision | Day 7 propagation → exact elimination | Recorded failures, code, tests, and acceptance |

@@ -1,5 +1,9 @@
 # Scheduling and human access
 
+All 12 days were completed on December 13, 2026 (24 stars). There are no
+remaining 2026 challenges to run. The workflow below records the solving process;
+this completion note does not change any scheduler configuration.
+
 The intended daily schedule is 09:30 Europe/Helsinki. Scheduling starts an attempt;
 it does not guarantee completion. The working flow uses an authenticated browser
 shared by the human. If access or required tools are missing, the agent reports
